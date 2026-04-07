@@ -5,10 +5,20 @@ function nextSession() {
   if (state === "focus") {
     state = "break";
   } else {
-    state = "break"; // ❌ BUG
+    state = "focus";
+    sessions++;
   }
 
   return { state, sessions };
 }
 
-module.exports = { nextSession };
+function reset() {
+  state = "focus";
+  sessions = 0;
+}
+
+function getSessionCount() {
+  return sessions;
+}
+
+module.exports = { nextSession, reset, getSessionCount };
